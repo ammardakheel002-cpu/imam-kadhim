@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة الإمام الكاظم (عليه السلام) - الطبعة الموسعة</title>
+    
+    <!-- استيراد خطوط عربية عصرية من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* المتغيرات الأساسية للألوان - الوضع الليلي الفاخر */
+        :root {
+            --bg-color: #0f1012;
+            --surface-color: #1a1c20;
+            --primary-gold: #d4af37;
+            --primary-gold-dim: #aa8c2c;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent-green: #2e7d32; 
+            --font-heading: 'Amiri', serif;
+            --font-body: 'Cairo', sans-serif;
+            --spacing-unit: 1rem;
+            --card-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* تنسيقات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* شريط التنقل (Navbar) */
+        header {
+            background-color: rgba(15, 16, 18, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 20px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--primary-gold);
+            color: var(--bg-color);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+
+        /* رأس الصفحة (Hero Section) */
+        .hero {
+            position: relative;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.85)), url('https://karbala-intel.net/arabic/2497#gallery-1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.9);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn-cta {
+            background-color: transparent;
+            color: var(--primary-gold);
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary-gold);
+        }
+
+        .btn-cta:hover {
+            background-color: var(--primary-gold);
+            color: var(--bg-color);
+            transform: translateY(-2px);
+        }
+
+        /* تنسيق المحتوى الرئيسي (Book Layout) */
+        .book-container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 60px 25px;
+        }
+
+        .chapter {
+            margin-bottom: 100px;
+            scroll-margin-top: 100px;
+        }
+
+        .chapter-header {
+            text-align: center;
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .chapter-header h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--primary-gold);
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chapter-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-gold);
+        }
+
+        .chapter-content {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        .chapter-content p {
+            margin-bottom: 25px;
+        }
+
+        .chapter-content strong {
+            color: var(--primary-gold);
+        }
+
+        .story-box {
+            background-color: rgba(26, 28, 32, 0.8);
+            border-right: 3px solid var(--primary-gold);
+            padding: 25px;
+            margin: 35px 0;
+            border-radius: 0 var(--card-radius) var(--card-radius) 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background-color: var(--surface-color);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 25px;
+            margin: 40px 0;
+            border-radius: 8px;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            text-align: center;
+        }
+
+        .sub-heading {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: #fff;
+            margin: 40px 0 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .visual-card {
+            background-color: var(--surface-color);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            margin: 40px 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s;
+        }
+
+        .visual-card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: brightness(0.85) contrast(1.1);
+        }
+
+        .visual-card:hover img {
+            transform: scale(1.05);
+            filter: brightness(1);
+        }
+
+        .card-caption {
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background-color: #15171a;
+        }
+
+        .shrine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .shrine-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: var(--card-radius);
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .shrine-item:hover img {
+            transform: translateY(-5px);
+        }
+
+        footer {
+            background-color: #050505;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 100px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        footer .prayer {
+            font-family: var(--font-heading);
+            color: var(--primary-gold);
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        #scrollTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            z-index: 99;
+            background-color: var(--primary-gold);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+            transition: var(--transition);
+        }
+
+        #scrollTopBtn:hover {
+            transform: translateY(-5px);
+            background-color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .chapter-header h2 { font-size: 2.2rem; }
+            .visual-card img { height: 280px; }
+            .book-container { padding: 40px 20px; }
+            #scrollTopBtn { width: 50px; height: 50px; font-size: 20px; bottom: 20px; left: 20px;}
+        }
+    </style>
+</head>
+<body>
+
+    <button id="scrollTopBtn" title="العودة للأعلى">↑</button>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">الإمام الكاظم (ع)</div>
+            <nav class="nav-links">
+                <a href="#birth">الولادة والنسب</a>
+                <a href="#life">العبادة والزهد</a>
+                <a href="#virtues">الكرم والشجاعة</a>
+                <a href="#prison">السجن والشهادة</a>
+                <a href="#shrine">المرقد الشريف</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>الإمام موسى بن جعفر الكاظم</h1>
+            <p>«الإمام الكاظم، أبو الأئمة الطاهرين، كاظم الغيظ»</p>
+            <a href="#birth" class="btn-cta">ابدأ القراءة الموسعة</a>
+        </div>
+    </section>
+
+    <main class="book-container">
+
+        <!-- الفصل الأول: الولادة والنسب -->
+        <article id="birth" class="chapter">
+            <header class="chapter-header">
+                <h2>الولادة والنسب الشريف</h2>
+            </header>
+            <div class="chapter-content">
+                <p>
+                    هو السابع من الأئمة الاثني عشر، <strong>موسى بن جعفر بن محمد بن علي بن الحسين بن علي بن أبي طالب (عليهم السلام)</strong>. وأمه هي السيدة <strong>حَمِيدَةُ بَرْبَرِيَّة</strong>، التي وصفها الإمام الصادق (عليه السلام) بأنها لم يكن في زمانها امرأة أفضل منها، وقد أعدّها الله تعالى لتكون صاحبة الولاية الكبرى.
+                </p>
+                <p>
+                    وُلد الإمام (عليه السلام) في منطقة "الأبواء" الواقعة بين مكة والمدينة، في اليوم السابع من شهر صفر سنة <strong>128 للهجرة</strong>. ظهرت علامات عظيمة عند مولده، وعاش في كنف أبيه الإمام الصادق (عليه السلام) قرابة العشرين سنة، ينهل من علومه ومعارفه حتى أصبح المرجع الأكبر للعلماء والأعيان في زمانه.
+                </p>
+                
+                <div class="sub-heading">ألقابه ونعوته (عليه السلام)</div>
+                <p>
+                    لُقّب (عليه السلام) بـ<strong>"الكاظم"</strong> لكظم الغيظ واحتمال الأذى، ولُقّب بـ<strong>"العبد الصالح"</strong> لكثرة عبادته، وبـ<>"الزاهد"</strong> لزهده في الدنيا، وبـ<>"الكاظم للغيظ"</strong> لصبره الجليل، وكما يُعرف أيضاً بـ<>"الصابر"</strong> و<>"الأمين"</strong> و<>"الطيّب"</strong>.
+                </p>
+                
+                <div class="story-box">
+                    <strong>قصة في ولادته:</strong><br>
+                    عندما ولد الإمام الكاظم، جاء به والده الإمام الصادق إلى أصحابه فقال: "أما إن الله تعالى قد اختار له من العجم ما يطابق نسبه في النبل، وهي حَمِيدةُ البربرية، هذه أمة مباركة أُلهمت معرفتنا".
+                </div>
+            </div>
+            <div class="visual-card">
+                <img src="C:\Users\ammar\Desktop\krabla\New folder\image8.png" alt="تصوير فني يمثل النور والإشراق وقت الولادة">
+                <div class="card-caption">لوحة فنية ذكية توحي بنور النبوة والإمامة عند الولادة</div>
+            </div>
+        </article>
+
+        <!-- الفصل الثاني: العبادة والزهد -->
+        <article id="life" class="chapter">
+            <header class="chapter-header">
+                <h2>العبادة والزهد والمعرفة</h2>
+            </header>
+            <div class="chapter-content">
+                <p>
+                    كان الإمام الكاظم (عليه السلام) مثلاً أعلى في العبادة والاتصال بالخالق. كان قليل النوم، كثير الصلاة، إذا دخل الليل عليه وقلبه يخفق ويقول: "يا من لا يخفى عليه أنباء الليل والنهار، يا من لا يخفى عليه ما في الخفيات". وكان من دعائه: "اللهم إني أسألك بأن لك الحمد لا إله إلا أنت الحنان المنان، بديع السماوات والأرض يا ذا الجلال والإكرام".
+                </p>
+                <div class="highlight-box">
+                    «أَنَا الصَّافِي عَنْ رِجْسِ الْبَاطِلِ، الرَّاضِي بِمَا قَسَمَ اللَّهُ لِي»
+                </div>
+                <p>
+                    أما زهده (عليه السلام)، فقد كان يعيش في بيت كامل من أمواله، وله أوقاف ضخمة، لكنه كان يلبس الغليظ من الثياب ويأكل الطعام البسيط حتى يقال إنه كان يأكل من جشب الطعام، وكان يبيت على الحصير التراب، رغم قدرته على كل مُتع الدنيا.
+                </p>
+                <p>
+                    وكان (عليه السلام) متواضعاً لله، يمشي في الأسواق حافياً بلا حرس ولا رفقة، يجلس بين الفقراء ويجيب من يسأله عن مسائل دينه بأدب جم ولطف عظيم. وقد روي عن الرضا (عليه السلام) أن أباه كان إذا دخل الصلاة يخرج اللون من وجهه ويستحضر عظمة الله حتى كان يرفد عن البصر إذا رُؤي في صلاته.
+                </p>
+            </div>
+            <div class="visual-card">
+                <img src="C:\Users\ammar\Desktop\krabla\New folder\image4.jpg" alt="تصوير فني يمثل الخشوع العميق">
+                <div class="card-caption">جو من الروحانية يمثل خشوع الإمام في محراب العبادة</div>
+            </div>
+        </article>
+
+        <!-- الفصل الثالث: الكرم والشجاعة -->
+        <article id="virtues" class="chapter">
+            <header class="chapter-header">
+                <h2>الكرم والشجاعة والسماحة</h2>
+            </header>
+            <div class="chapter-content">
+                <p>
+                    لقد ورث الإمام الكاظم (عليه السلام) جودَ جدّه علي بن أبي طالب (عليه السلام). لم يُرَ أحدٌ أسخى منه (عليه السلام). كان لا يسأله أحد إلا أعطاه، حتى أقرض (أعطى رجلاً فقيراً ) ألف ألف دينار في يوم واحد للسائلين. وكان يتفقد أحوال الفقراء ليلاً حاملاً أكياس الطعام على ظهره، فيقول: "إن صدقة السر تطفئ غضب الرب"، وكان يُعرف باسم "صاحب الخرائب" لأنه كان يأتي بيوت الفقراء المهجورة ويملؤها طعاماً.
+                </p>
+
+                <div class="story-box">
+                    <strong>قصة السبّاب:</strong><br>
+                    دخل رجل على الإمام الكاظم (عليه السلام) وهو في قصره، فجعل يشتم الإمام ويهينه، فقام الإمام (عليه السلام) يقبّل رأس الرجل ويرحب به ويقول له: "يا أخي، إن كنّا أخطأنا في حقك فاحتملنا، وإن كنت قد غضبت علينا رجونا أن يعفونا الله عنك ويغفر لك". ثم أمر غلامه بأن يعطي الرجل ألف دينار، فخرج الرجل وهو يقول: "أشهد أنه حجة الله في خلقه".
+                </div>
+
+                <div class="sub-heading">الشجاعة في الحق</div>
+                <p>
+                    أما شجاعته (عليه السلام) فكانت في الصدع بكلمة الحق أمام جبابرة زمانه. كان (عليه السلام) يواجه الخليفة العباسي وأجهزته القمعية بثبات، مبيناً أحكام الشريعة الإسلامية، ومدافعاً عن ولاية أهل البيت (عليهم السلام). وقد تحدّث (عليه السلام) عن أهل زمانه وأئمة الجور، وبيّن أنهم ليسوا حججاً على الناس، رغم ما كان يلاقيه من أذى وتنكيل.
+                </p>
+                <p>
+                    كما عُرف بـ<b>"الذكاء والفطنة"</b>، فكان يجيب على أصعب المسائل العلمية، وقد دخل في مناظرات مع علماء اليهود والنصارى والزنادقة، فبهتوا أمام حججه البالغة وبيانه الساطع.
+                </p>
+            </div>
+            <div class="shrine-grid">
+                <div class="shrine-item">
+                    <img src=" C:\Users\ammar\Desktop\krabla\New folder\image9.png" alt="تصوير فني للكرم">
+                    <div class="card-caption">مظاهر السخاء المطلق</div>
+                </div>
+            </div>
+        </article>
+
+        <!-- الفصل الرابع: السجن والشهادة (موسع) -->
+        <article id="prison" class="chapter">
+            <header class="chapter-header">
+                <h2>السجن والشهادة المظلومة</h2>
+            </header>
+            <div class="chapter-content">
+                <p>
+                    اشتد كيد الحساد على الإمام الكاظم (عليه السلام)، خاصة من وزير هارون الرشيد الفضل بن الربيع، الذي أوغر صدر الرشيد ضد الإمام خوفاً من شعبيته الجارفة، وادعى أن الإمام يجمع الأموال والأنصار للخروج على الحكم العباسي. لذلك أمر الرشيد بنقل الإمام من سجن إلى آخر، متنقلاً بين مدن المملكة لتفريق شيعته ومحبيه.
+                </p>
+
+                <div class="sub-heading">رحلة التنقل بين السجون</div>
+                <p>
+                    تنقل الإمام (عليه السلام) في سجون متعددة وعسيرة، واجه فيها مختلف أنواع التعذيب والحرمان:
+                </p>
+                <ul>
+                    <li style="margin-bottom: 15px;"><strong>1. سجن البصرة:</strong> عند عيسى بن جعفر، حيث أُبعد عن مركزه في الكوفة والمدن المقدسة.</li>
+                    <li style="margin-bottom: 15px;"><strong>2. سجن بغداد (بستان الفضل):</strong> عند الفضل بن الربيع، وكان يُحاول خداع الإمام أحياناً لإظهار الولاء، لكنه لم يستطيع تغييره.</li>
+                    <li style="margin-bottom: 15px;"><strong>3. سجن الفضل بن يحيى البرمكي:</strong> حيث كان يحترم الإمام (عليه السلام) ويحسن معاملته، مما أثار غضب هارون الرشيد فأمر بنقله.</li>
+                    <li style="margin-bottom: 15px;"><strong>4. سجن السندي بن شاهك:</strong> وهو أخس وأقسى السجون، حيث كان السندي رجلاً قاسي القلب وموظفاً مخلصاً للرشيد، فكان يعامل الإمام بضراوة شديدة.</li>
+                </ul>
+
+                <div class="sub-heading">التعذيب والقيد</div>
+                <p>
+                    في سجن السندي بن شاهك، تم تشديد الخناق على الإمام (عليه السلام). وُضع في حصيرة ضيقة، وقُيّدت يداه ورجلاه بالسلاسل الثقيلة التي حفرت في لحمه الشريف. روي أنه كان ينقل من سجن إلى آخر وعلى عنقه خمسمائة مثقال من الحديد، حتى أنه كان يرى أثر السلاسل والقيد في جسده حتى يوم شهادته. ورغم ذلك، كان يكثر من الصلاة والدعاء، ولا يُسمع منه إلا كلمة الحمد والرضا بالله.
+                </p>
+
+                <div class="story-box">
+                    <strong>صبر الإمام في السجن (قصة هشام بن الحكم):</strong><br>
+                    زار هشام بن الحكم الإمام في سجن البصرة، فرآه وقد تغير حاله، وقد اشتد عليه السجن والضيق. فقال هشام: "يا مولاي، إنك في هذه المحنة، وأنت أحق من يسخن قلبه ويحزن!". فقال له الإمام (عليه السلام): "يا هشام، لا يتعاظمني ما ترى، فإن الله عز وجل جعل الجنة جزاء المؤمنين على هذه المكاره. لقد عهد إليّ جدي رسول الله (ص) أن الصبر على البلاء من أعظم الصبر".
+                </div>
+
+                <div class="sub-heading">المرض الأخير والتسميم</div>
+                <p>
+                    بعد أن تعبت حيل هارون الرشيد في اغتيال الإمام علناً لشهرته، أمر السندي بن شاهك بوضع السم له. يُقال إن السندي وضع السم في <strong>التمر</strong> أو <strong>الرُّمّان</strong>، وقدمه للإمام (عليه السلام). وعندما تناول الإمام الطعام، علم أن فيه السم، فقال: <strong>"نحن أهل بيت علمنا الله تبارك وتعالى سموم كل شيء، ومفاتيح كل شيء، وأعد لنا ما لا عين رأت ولا أذن سمعت ولا خطر على قلب بشر"</strong>، ثم تناوله وقال: "بسم الله وبالله، وفي سبيل الله وعلى ملة رسول الله".
+                </p>
+
+                <p>
+                    بدأ أثر السم يسري في جسده الشريف، فاشتد عليه المرض. لما حضرت الوفاة، قام السندي بن شاهك بتغسيله وتكفينه، وأدخل عليه جماعة من أهل بغداد ليشهدوا موته، ليقطع الطريق على من يشيع عنه الأخبار. استشهد الإمام موسى بن جعفر (عليه السلام) مسلوباً سليل الملك، بعد حياة حافلة بالجهاد والصبر.
+                </p>
+
+                <div class="highlight-box">
+                    استشهد الإمام الكاظم (عليه السلام) في الخامس والعشرين من رجب سنة 183 هجرية، ودُفن في مقابر قريش (الكاظمية) كما أوصى، مخادعاً للرشيد.
+                </div>
+            </div>
+            <div class="visual-card">
+                <img src="C:\Users\ammar\Desktop\krabla\New folder\image3.jpg" alt="تصوير فني يمثل صبر الإمام في السجن">
+                <div class="card-caption">تصوير فني يوحي بظلام السجن وعظمة صبر الإمام</div>
+            </div>
+        </article>
+
+        <!-- الفصل الخامس: المرقد الشريف -->
+        <article id="shrine" class="chapter">
+            <header class="chapter-header">
+                <h2>المرقد الشريف في الكاظمية</h2>
+            </header>
+            <div class="chapter-content">
+                <p>
+                    يقع مرقد الإمام الكاظم ومرجد ابنه الإمام محمد الجواد (عليهما السلام) في مدينة الكاظمية المقدسة، شمال بغداد. يُعرف المرقد بمنارتين شاهقتين وقبتين ذهبيتين لامعتين تعانقان السماء، يُرى ضيئهما من مسافات بعيدة جداً ليلاً ونهاراً.
+                </p>
+                <p>
+                    يتكون الحرم من صحنين شاسعين (الصحن الشريف الأول والصحن الشريف الثاني) تحيط بهما غرف الإيواء والخدمات. تعرض المرقد لعدة هجمات عبر التاريخ، لكنه تم إعادة بنائه وتزيينه بأفخر أنواع الزخارف الإسلامية، مثل الفسيفساء، والمرايا، والنقوش القرآنية، والزخارف الزجاجية الملونة التي تمثل عمارة المساجد والحضارة الإسلامية.
+                </p>
+                <p>
+                    ومن العادات الجميلة في المرقد تقديم الطعام المجاني ، وخدمة الزوار، والقيام بعمليات النذر للإمام الكاظم حيث يعتبر الزوار أن دعاءه عند المرقد مستجاباً بفضل الله، خاصة في فك الكربات وقضاء الحوائج، لذلك يُلقب الإمام (عليه السلام) أيضاً بـ"باب الحوائج".
+                </p>
+            </div>
+            <div class="shrine-grid">
+                <div class="shrine-item">
+                    <img src="C:\Users\ammar\Desktop\krabla\New folder\image5.jpg" alt="القبة الذهبية للمرقد">
+                    <div class="card-caption">القبة الذهبية المطعمة بالزجاج الملون</div>
+                </div>
+                <div class="shrine-item">
+                    <img src="C:\Users\ammar\Desktop\krabla\New folder\image1.jpg" alt="الساحة الخارجية للمرقد">
+                    <div class="card-caption">الصحن الكاظمي الشريف يستقبل الزوار</div>
+                </div>
+                <div class="shrine-item">
+                    <img src="C:\Users\ammar\Desktop\krabla\New folder\image7.jpg" alt="نقوش المرقد الداخلية">
+                    <div class="card-caption">نقوش وفسيفساء إسلامية بديعة</div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <div class="prayer">
+            اللهم صل على محمد وآل محمد وعجّل لهم الفرج
+        </div>
+        <p>تم جمع محتوى هذه الموسوعة من كتب السير والتاريخ الشيعية المعتبرة.</p>
+        <p>جميع الحقوق محفوظة &copy; 2023 - منصة سيرة الأئمة</p>
+    </footer>
+
+    <script>
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+                scrollTopBtn.style.display = "block";
+            } else {
+                scrollTopBtn.style.display = "none";
+            }
+        };
+
+        scrollTopBtn.addEventListener("click", function() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+        const sections = document.querySelectorAll("article");
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((a) => {
+                a.classList.remove("active");
+                if (a.getAttribute("href").includes(current)) {
+                    a.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
